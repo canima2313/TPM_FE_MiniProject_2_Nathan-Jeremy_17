@@ -1,0 +1,169 @@
+@font-face {
+    font-family: "Inter";
+    src: url(fonts/SplineSans-VariableFont_wght.ttf) format(truetype);
+}
+
+@font-face {
+    font-family: "Spline";
+    src: url(fonts/Inter-VariableFont_opsz\,wght.ttf) format(truetype);
+}
+
+@font-face {
+    font-family: "ZenKakuGothicAntique";
+    src: url(fonts/ZenKakuGothicAntique-Regular.ttf) format(truetype);
+}
+
+.container{
+    background-color: #DBF0FD;
+    margin: auto;
+}
+
+.header{
+    background-color: whitesmoke;
+    display: flex;
+}
+
+.header span{
+    display: flex;
+    align-items: end;
+    margin-left: 50px;
+}
+
+.header h1{
+    font-size: 36px;
+    font-family: "Spline", "sans-serif";
+    background: linear-gradient(to right, #8FCEF5, #4986DB);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.header h3{
+    font-size: 20px;
+    font-family: "ZenKakuGothicAntique", "sans-serif";
+    color: #616161;
+    margin-left: 5px;
+    margin-bottom: 27px;
+    font-weight: lighter;
+}
+
+.sidebar{
+    background-color: #7ACCFF;
+    display: flex;
+    flex-direction: column;
+    justify-self: flex-start;
+    padding: 0px;
+    padding-top: 20px;
+}
+
+.sidebar a{
+    font-family: "Spline", "sans-serif";
+    display: flex;
+    padding-left: 35px;
+    padding-right: 70px;
+    align-items: center;
+    color: whitesmoke;
+    margin-left: 20px;
+    margin-top: 20px;
+}
+
+.main-option{
+    display: flex;
+    flex-direction: column;
+}
+
+.item.active{
+    background-color: #DBF0FD;
+    color: black;
+    border-top-left-radius: 20px;
+    border-bottom-left-radius: 20px;
+    box-shadow: -1px 3px 2px #4986DB
+}
+
+.main h1{
+    font-size: 32px;
+    font-family: "Spline", "sans-serif";
+    font-weight: bold;
+    margin-left: 30px;
+}
+
+.button{
+    background-color: #009EFF;
+    color: whitesmoke;
+    font-family: "Spline", "sans-serif";
+    font-size: 20px;
+    padding: 10px;
+    padding-left: 20px;
+    padding-right: 20px;
+    border-radius: 10px;
+    margin-left: 1100px;
+    text-decoration: none;
+}
+
+.form{
+    font-family: "Inter", "sans-serif";
+    font-size: 20px;
+    color: #4B5563;
+    background-color: white;
+    border-radius: 20px;
+    margin-left: 100px;
+    margin-top: 50px;
+}
+
+.form p{
+    margin: 50px;
+    margin-right: 20px;
+    font-weight: bold;
+}
+
+.inputs{
+    display: flex;
+    flex-direction: column;
+    margin-top: 30px;
+    margin-left: -100px;
+    margin-right: 70px;
+}
+
+.inputs input{
+    margin: 15px;
+    background-color: #DBF0FD;
+    border: none;
+    font-size: 20px;
+    padding: 10px;
+    border-radius: 10px;
+    width: 800px;
+}
+
+.card-title{
+    background-color:#7ACCFF;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    color: #4B5563;
+    font-weight: bold;   
+}
+
+.card{
+    background-color: whitesmoke;
+    border-radius: 15px;
+    font-family: "Inter", "sans-serif";
+    margin-left: 30px;
+    max-width: 430px;
+    min-width: 430px;
+    margin-bottom: 30px;
+    font-size: 16px;
+}
+
+.texts{
+    margin: 20px;
+    color: #4B5563;
+}
+
+.card img{
+    border-radius: 5px;
+}
+
+.card button{
+    background-color: none;
+    border: none;
+}

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="styles.css" rel="stylesheet" type="text/css"/>
+</head>
+<body class="container">
+    <div class="header">
+        <span>
+            <h1>Fumart</h1>
+            <h3>for seller</h3>
+        </span>
+        <img
+            style="display: flex; align-self: center; margin-left: 1380px;"
+            src="pics/a316f5cbbc2a24f0dedb34b5a2ce41264ec785ea.png"
+            width="50px" height="50px"
+        />
+    </div>
+    <div style="display: flex;">
+        <div class="sidebar">
+            <div class="main-option">
+                <a class="item"><img src="pics/Vector.png" style="margin: 10px;"/>Dashboard</a>
+                <a class="item active"><img src="pics/Vector (1).png" style="margin: 10px;"/>Products</a>
+                <a class="item"><img src="pics/Vector (2).png" style="margin: 10px;"/>Orders</a>
+                <a class="item"><img src="pics/Vector (3).png" style="margin: 10px;"/>Settings</a>
+            </div>
+            <div class="secondary-option" style="margin-top: 330px; margin-bottom: 31px;">
+                <a class="item"><img src="pics/material-symbols_help.png" style="margin: 10px;"/>Help</a>
+                <a class="item"><img src="pics/material-symbols_feedback.png" style="margin: 10px;"/>Feedback</a>
+            </div>
+        </div>
+        <div class="main">
+            <span style="display: flex; align-items: center;">
+                <h1>Update Products</h1>
+            </span>
+            <div class="form">
+                <div style="display: flex;">
+                    <div class="names">
+                    <p>Product Name:</p>
+                    <p>Product Category:</p>
+                    <p>Price:</p>
+                    <p>Desc:</p>
+                    <span style="display: flex; align-items: center; margin-top: -50px;">
+                        <p>Photo:</p>
+                        <input type="file"
+                        style="font-size: 16px;"
+                        id="pic"
+                        />
+                    </span>
+                    </div>
+                    <div class="inputs">
+                        <input id="name"/>
+                        <input id="category"/>
+                        <input id="price"/>
+                        <input id="desc"/>
+                    </div>
+                </div>
+                <hr style="width: 1200px;">
+                <button style="
+                border: none; 
+                margin-left: 1050px;
+                margin-top: 20px;
+                margin-bottom: 25px;" id="update-btn" class="button">Update Product</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function(){
+            const product = JSON.parse(localStorage.getItem('editingProduct'));
+            
+            if(!product){
+                alert('No product to edit');
+                window.location.href = "inventory.html";
+                return;
+            }
+
+            document.getElementById('name').value = product.name;
+            document.getElementById('category').value = product.cat;
+            document.getElementById('price').value = product.price;
+            document.getElementById('desc').value = product.desc;
+
+            document.getElementById('update-btn').addEventListener('click', function(e){
+                e.preventDefault();
+                
+                const name = document.getElementById('name').value;
+                const cat = document.getElementById('category').value;
+                const price = document.getElementById('price').value;
+                const desc = document.getElementById('desc').value;
+                const picInput = document.getElementById('pic');
+
+                if(!name || !cat || !price || !desc){
+                    alert('Please fill in all fields');
+                    return;
+                }
+                if(picInput.files[0]){
+                    const reader = new FileReader();
+                    reader.onload = function(e){
+                        updateProduct(name, cat, price, desc, e.target.result);
+                    };
+                    reader.readAsDataURL(picInput.files[0]);
+                } else {
+                    updateProduct(name, cat, price, desc, product.picture);
+                }
+            });
+
+            function updateProduct(name, cat, price, desc, picture){
+                let products = JSON.parse(localStorage.getItem('products')) || [];
+                const index = products.findIndex(p => p.id === product.id);
+                
+                if(index !== -1){
+                    products[index] = {
+                        id: product.id,
+                        name: name,
+                        cat: cat,
+                        price: price,
+                        desc: desc,
+                        picture: picture
+                    };
+                    localStorage.setItem('products', JSON.stringify(products));
+                    localStorage.removeItem('editingProduct');
+                    window.location.href = "inventory.html";
+                }
+            }
+        });
+    </script>
+</body>
+</html>
